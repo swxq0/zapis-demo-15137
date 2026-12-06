@@ -33,7 +33,7 @@ nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
 .btn-line{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .btn-sm{height:40px;padding:0 16px;font-size:14px}
 .hero{position:relative;min-height:min(86vh,680px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px);display:flex;align-items:flex-start;justify-content:center;padding-top:150px;color:rgba(255,255,255,.55);font-weight:600;font-size:clamp(18px,2.4vw,26px);text-align:center}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.78) 100%)}
 .hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px;width:100%}
 .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
@@ -294,7 +294,7 @@ set('badge', '★ ' + rate + (revs ? ' · ' + revs + ' отзывов в 2ГИС
 for (const id of ['hdrCall', 'ctaCall', 'barCall', 'cPhone']) $(id).href = tel;
 set('hdrCall', phone); set('cPhone', phone);
 if (C.img.length) $('heroImg').src = '../img/' + C.img[0] + '.jpg';
-else { $('heroImg').remove(); document.querySelector('.hero').style.background = 'linear-gradient(135deg,' + th.acc + ' 0%,' + th.ink + ' 100%)'; const g = $('gal'); (g.closest('section') || g).style.display = 'none'; }
+else { $('heroImg').remove(); const hr = document.querySelector('.hero'); hr.style.background = th.ink; const ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = 'Здесь будет фото на весь экран'; hr.prepend(ph); const g = $('gal'); (g.closest('section') || g).style.display = 'none'; }
 $('facts').append(...C.facts.map(([b, s]) => { const d = document.createElement('div'); d.className = 'fact'; d.append(Object.assign(document.createElement('b'), {textContent: b}), Object.assign(document.createElement('span'), {textContent: s})); return d; }));
 set('svcTitle', C.svcTitle); set('bookTitle', C.bookTitle);
 if (C.mode === 'food') { set('svcKicker', 'Меню'); $('services').style.display = 'none'; set('navBook', 'Меню'); set('sumTitle', 'Ваш заказ'); }
